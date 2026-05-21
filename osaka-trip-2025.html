@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🌸 大阪奈良旅遊 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sakura: #F4A7B9;
+  --sakura-dark: #E8799A;
+  --matcha: #7AAD7A;
+  --nara: #C8A96E;
+  --usj: #005BAC;
+  --midnight: #1A1025;
+  --soft-bg: #FDF6F9;
+  --card-bg: #FFFFFF;
+  --text-main: #2D1B2E;
+  --text-muted: #8A7090;
+  --border: #F0E6ED;
+  --shadow: 0 4px 24px rgba(244,167,185,0.15);
+  --radius: 18px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--soft-bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding-bottom: 80px;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.app-header {
+  background: linear-gradient(135deg, #1A1025 0%, #3D1F4E 50%, #5C2D6E 100%);
+  padding: 24px 20px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.app-header::before {
+  content: '🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸';
+  position: absolute;
+  top: 8px; left: 0;
+  font-size: 11px;
+  letter-spacing: 4px;
+  opacity: 0.3;
+  white-space: nowrap;
+}
+.app-header::after {
+  content: '⛩️';
+  position: absolute;
+  right: 20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 52px;
+  opacity: 0.15;
+}
+.header-tag {
+  display: inline-block;
+  background: rgba(244,167,185,0.25);
+  color: var(--sakura);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: #FFF;
+  line-height: 1.2;
+}
+.header-title span { color: var(--sakura); }
+.header-sub {
+  color: rgba(255,255,255,0.55);
+  font-size: 12px;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+.header-dates {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.date-pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 100;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.nav-item.active { color: var(--sakura-dark); }
+.nav-item .nav-icon { font-size: 20px; margin-bottom: 2px; }
+.nav-item .nav-label { font-size: 10px; font-weight: 500; }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 16px; }
+.section.active { display: block; }
+
+/* ── DAY TABS ── */
+.day-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+.day-tab {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 24px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.day-tab.active {
+  background: var(--sakura-dark);
+  border-color: var(--sakura-dark);
+  color: #fff;
+}
+
+/* ── DAY CONTENT ── */
+.day-content { display: none; }
+.day-content.active { display: block; }
+
+/* ── TIMELINE ── */
+.day-banner {
+  background: linear-gradient(135deg, var(--midnight), #3D1F4E);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.day-banner::after {
+  content: attr(data-emoji);
+  position: absolute;
+  right: 16px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 40px;
+  opacity: 0.25;
+}
+.day-banner .day-num {
+  font-size: 11px;
+  color: var(--sakura);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.day-banner .day-title { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.day-banner .day-date { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--sakura), transparent);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 14px;
+}
+.tl-dot {
+  position: absolute;
+  left: -22px; top: 4px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--sakura);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--sakura);
+}
+.tl-dot.transport { background: var(--matcha); box-shadow: 0 0 0 2px var(--matcha); }
+.tl-dot.food { background: #F4A140; box-shadow: 0 0 0 2px #F4A140; }
+.tl-dot.hotel { background: var(--nara); box-shadow: 0 0 0 2px var(--nara); }
+
+.tl-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.tl-time {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sakura-dark);
+  letter-spacing: 0.5px;
+}
+.tl-place {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: var(--text-main);
+}
+.tl-place-jp { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.tl-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  line-height: 1.6;
+}
+.tl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.tag-cost { background: #FFF0E6; color: #D4721A; }
+.tag-time { background: #E8F5E9; color: #2E7D32; }
+.tag-tip { background: #E8EAF6; color: #3949AB; }
+.tag-food { background: #FFF8E1; color: #F57F17; }
+.tag-shop { background: #FCE4EC; color: #C2185B; }
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  text-decoration: none;
+  font-family: 'Noto Sans TC', sans-serif;
+  transition: transform 0.1s;
+}
+.map-btn:active { transform: scale(0.97); }
+
+.transport-card {
+  background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 6px 0;
+  border: 1px solid #C8E6C9;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.transport-icon { font-size: 20px; }
+.transport-info { flex: 1; }
+.transport-name { font-size: 13px; font-weight: 600; color: #1B5E20; }
+.transport-detail { font-size: 11px; color: #388E3C; margin-top: 2px; }
+
+/* ── INFO CARDS ── */
+.info-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.info-card-icon { font-size: 20px; }
+.info-card-title { font-size: 15px; font-weight: 700; }
+
+.flight-card {
+  background: linear-gradient(135deg, #1A1025, #3D1F4E);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.flight-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.flight-port { text-align: center; }
+.flight-port .code { font-size: 28px; font-weight: 700; }
+.flight-port .city { font-size: 11px; opacity: 0.6; margin-top: 2px; }
+.flight-port .time { font-size: 18px; font-weight: 600; color: var(--sakura); margin-top: 4px; }
+.flight-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 12px;
+  position: relative;
+}
+.flight-line::after {
+  content: '✈';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 14px;
+  background: #3D1F4E;
+  padding: 0 4px;
+}
+.flight-info-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.flight-badge {
+  background: rgba(255,255,255,0.1);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ── HOTEL ── */
+.hotel-card {
+  background: linear-gradient(135deg, #FFF8F0, #FFF0E6);
+  border: 1px solid #F4D4B0;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.hotel-name { font-size: 16px; font-weight: 700; color: #8D4E00; }
+.hotel-jp { font-size: 12px; color: #B8834A; margin-top: 2px; }
+.hotel-detail { font-size: 12px; color: #6D4C41; margin-top: 8px; line-height: 1.7; }
+
+/* ── BUDGET ── */
+.budget-total {
+  background: linear-gradient(135deg, var(--sakura-dark), #C2185B);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.budget-total-label { font-size: 12px; opacity: 0.8; letter-spacing: 1px; }
+.budget-total-amount { font-size: 36px; font-weight: 700; margin-top: 4px; }
+.budget-total-note { font-size: 11px; opacity: 0.7; margin-top: 4px; }
+
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.budget-row:last-child { border-bottom: none; }
+.budget-row-left { display: flex; align-items: center; gap: 8px; }
+.budget-row-icon { font-size: 16px; }
+.budget-row-name { font-size: 13px; font-weight: 500; }
+.budget-row-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.budget-row-amount { font-size: 14px; font-weight: 700; color: var(--sakura-dark); }
+
+/* ── PACKING ── */
+.pack-category {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.pack-category-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+.pack-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.pack-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  background: var(--soft-bg);
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.15s;
+  user-select: none;
+}
+.pack-item.checked {
+  background: #F3FAF3;
+  border-color: var(--matcha);
+  color: var(--matcha);
+}
+.pack-item.checked .pack-check { color: var(--matcha); }
+.pack-check { font-size: 14px; flex-shrink: 0; }
+
+/* ── USEFUL INFO ── */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.info-tile {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.info-tile-icon { font-size: 22px; margin-bottom: 6px; }
+.info-tile-title { font-size: 12px; font-weight: 700; color: var(--text-main); }
+.info-tile-value { font-size: 13px; color: var(--sakura-dark); font-weight: 600; margin-top: 3px; }
+.info-tile-note { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+
+/* ── TRANSLATE ── */
+.translate-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.jp-phrase {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.jp-phrase:last-child { border-bottom: none; }
+.jp-cn { font-size: 12px; color: var(--text-muted); margin-bottom: 2px; }
+.jp-text { font-size: 16px; font-weight: 600; color: var(--text-main); }
+.jp-read { font-size: 11px; color: var(--sakura-dark); margin-top: 2px; }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 16px 0 8px;
+}
+
+.alert-box {
+  background: #FFF3CD;
+  border: 1px solid #FFEAA7;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #7D5700;
+  display: flex;
+  gap: 8px;
+}
+
+.green-box {
+  background: #E8F5E9;
+  border: 1px solid #C8E6C9;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #1B5E20;
+}
+
+.usj-card {
+  background: linear-gradient(135deg, #003087, #005BAC);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.usj-title { font-size: 18px; font-weight: 700; }
+.usj-sub { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+.usj-tips { margin-top: 12px; }
+.usj-tip { display: flex; gap: 8px; font-size: 12px; margin-bottom: 6px; opacity: 0.9; }
+
+.scroll-top {
+  position: fixed;
+  bottom: 90px;
+  right: 16px;
+  background: var(--sakura-dark);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(232,121,154,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+.scroll-top.visible { display: flex; }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+
+.note-card {
+  background: linear-gradient(135deg, #F3E5F5, #EDE7F6);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #4A148C;
+  line-height: 1.6;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="header-tag">✈ 2025 旅遊計劃</div>
+  <div class="header-title">大阪 <span>×</span> 奈良</div>
+  <div class="header-sub">2人女生旅行 · 5天4夜</div>
+  <div class="header-dates">
+    <div class="date-pill">📅 6/9 – 6/13</div>
+    <div class="date-pill">✈️ 泰國獅子航空</div>
+    <div class="date-pill">🏨 東橫INN梅田東</div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showSection('itinerary',this)">
+    <span class="nav-icon">🗓️</span>
+    <span class="nav-label">行程</span>
+  </button>
+  <button class="nav-item" onclick="showSection('transport',this)">
+    <span class="nav-icon">🚆</span>
+    <span class="nav-label">交通</span>
+  </button>
+  <button class="nav-item" onclick="showSection('hotel',this)">
+    <span class="nav-icon">🏨</span>
+    <span class="nav-label">住宿</span>
+  </button>
+  <button class="nav-item" onclick="showSection('budget',this)">
+    <span class="nav-icon">💴</span>
+    <span class="nav-label">預算</span>
+  </button>
+  <button class="nav-item" onclick="showSection('packing',this)">
+    <span class="nav-icon">🧳</span>
+    <span class="nav-label">行李</span>
+  </button>
+</nav>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══════════════════════════════════════ -->
+<!--  SECTION: ITINERARY                   -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section active" id="section-itinerary">
+
+  <!-- DAY TABS -->
+  <div class="day-tabs">
+    <button class="day-tab active" onclick="showDay(1,this)">Day1 6/9</button>
+    <button class="day-tab" onclick="showDay(2,this)">Day2 6/10</button>
+    <button class="day-tab" onclick="showDay(3,this)">Day3 6/11</button>
+    <button class="day-tab" onclick="showDay(4,this)">Day4 6/12</button>
+    <button class="day-tab" onclick="showDay(5,this)">Day5 6/13</button>
+  </div>
+
+  <!-- ─── DAY 1 ─── -->
+  <div class="day-content active" id="day-1">
+    <div class="day-banner" data-emoji="✈️">
+      <div class="day-num">Day 1 · June 9</div>
+      <div class="day-title">抵達大阪 × 梅田初探</div>
+      <div class="day-date">星期二</div>
+    </div>
+
+    <div class="alert-box">⚠️ <div>記得出發前在台灣換好日幣！建議換 ¥40,000~50,000/人（部分店家不刷卡）</div></div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">08:55 TPE出發</div>
+          <div class="tl-place">✈️ 台北桃園機場 → 大阪關西機場</div>
+          <div class="tl-place-jp">SL396 · 泰國獅子航空 Lion Air</div>
+          <div class="tl-desc">飛行時間約 2.5 小時。行李額度 20KG/人，記得提前 Check-in！</div>
+          <div class="tl-tags">
+            <span class="tag tag-time">⏱ 飛行2.5hr</span>
+            <span class="tag tag-cost">💴 含機票</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">12:30 抵達</div>
+          <div class="tl-place">🛬 關西國際機場 KIX</div>
+          <div class="tl-place-jp">関西国際空港</div>
+          <div class="tl-desc">入境 → 取行李 → 過海關。建議預留45分鐘辦理手續。</div>
+          <div class="tl-tags">
+            <span class="tag tag-tip">💡 先領 eSIM/插卡</span>
+            <span class="tag tag-tip">💡 換匯在7-11 ATM</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/KIX" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">13:14 / 13:44</div>
+          <div class="tl-place">🚄 HARUKA 特急 → 天王寺站</div>
+          <div class="tl-place-jp">はるか特急 → 天王寺駅</div>
+          <div class="tl-desc">在機場1F車站買 HARUKA 票。若來不及可直接刷 Suica 進站，到天王寺補買特急券。約34分鐘抵天王寺。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥1,920/人（ICOCA+HARUKA優惠）</span>
+            <span class="tag tag-time">⏱ 約34分</span>
+          </div>
+          <div class="transport-card">
+            <div class="transport-icon">🎫</div>
+            <div class="transport-info">
+              <div class="transport-name">購票攻略</div>
+              <div class="transport-detail">ICOCA+HARUKA套票 ¥3,640（含¥1,500 ICOCA儲值）最划算</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">天王寺 → 南森町</div>
+          <div class="tl-place">🚇 大阪地鐵谷町線</div>
+          <div class="tl-place-jp">大阪メトロ谷町線</div>
+          <div class="tl-desc">天王寺站搭大阪地鐵谷町線（紫線）北上 → 南森町站，步行350m到東橫INN放行李。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥280/人</span>
+            <span class="tag tag-time">⏱ 約12分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot hotel"></div>
+        <div class="tl-card">
+          <div class="tl-time">約15:00</div>
+          <div class="tl-place">🏨 東橫INN 大阪梅田東</div>
+          <div class="tl-place-jp">東横INN大阪梅田東</div>
+          <div class="tl-desc">放行李！Check-in 時間16:00，若提早到可先寄放行李，輕裝出發梅田。</div>
+          <a class="map-btn" href="https://maps.app.goo.gl/toyoko-umeda-east" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">15:30</div>
+          <div class="tl-place">🏢 阪急SUN廣場 → MIGNON可頌</div>
+          <div class="tl-place-jp">阪急サン広場 1F MIGNON</div>
+          <div class="tl-desc">超人氣可頌麵包！現烤現賣，建議早點去。抹茶可頌和奶油可頌必吃。</div>
+          <div class="tl-tags">
+            <span class="tag tag-food">🥐 可頌 ¥350起</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/mignon-osaka" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">16:00</div>
+          <div class="tl-place">🏨 大阪格蘭比亞大酒店 伊口醬</div>
+          <div class="tl-place-jp">大阪グランヴィアホテル</div>
+          <div class="tl-desc">JR大阪站直結的高級大飯店，一定要來拍照！大廳很美。</div>
+          <a class="map-btn" href="https://maps.app.goo.gl/granvia-osaka" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">16:30</div>
+          <div class="tl-place">🚉 JR大阪站 1F Entrée Marché</div>
+          <div class="tl-place-jp">JR大阪駅 エントレマルシェ</div>
+          <div class="tl-desc">在這裡可以買到大阪伴手禮！也別忘了去「大阪觀光案內所」索取人孔蓋卡🗺️（限量免費）。</div>
+          <div class="tl-tags">
+            <span class="tag tag-tip">💡 人孔蓋卡限量！早點去</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/jr-osaka-station" target="_blank">📍 JR大阪站</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot shop"></div>
+        <div class="tl-card">
+          <div class="tl-time">17:00</div>
+          <div class="tl-place">🛍️ GRAND FRONT 大阪</div>
+          <div class="tl-place-jp">グランフロント大阪</div>
+          <div class="tl-desc">北館2-4F無印良品（超大！日本限定款多）。南館5F a.depeche 雜貨家居店，風格很獨特。</div>
+          <div class="tl-tags">
+            <span class="tag tag-shop">🛍️ 無印日本限定</span>
+            <span class="tag tag-shop">🪑 a.depeche雜貨</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/grand-front-osaka" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">18:30</div>
+          <div class="tl-place">🌿 阪急三番街 北館 Détoun à Bleuet</div>
+          <div class="tl-place-jp">阪急三番街 1F Détoun à Bleuet</div>
+          <div class="tl-desc">法式雜貨小店，文青必逛！</div>
+          <a class="map-btn" href="https://maps.app.goo.gl/hankyu-sanbangai" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-card">
+          <div class="tl-time">19:00 晚餐</div>
+          <div class="tl-place">🍜 udon kyutaro / 南蠻食堂</div>
+          <div class="tl-place-jp">うどん 久太郎</div>
+          <div class="tl-desc">udon kyutaro：位於南堀江，招牌鍋燒烏龍麵，份量足、CP值高。或選南蠻食堂享用道地大阪定食。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥800-1,200/人</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/udon-kyutaro" target="_blank">📍 udon kyutaro</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">20:30（可選）</div>
+          <div class="tl-place">🏪 天神橋筋商店街（晚間散步）</div>
+          <div class="tl-place-jp">天神橋筋商店街</div>
+          <div class="tl-desc">日本最長商店街！約10:00-20:00營業，晚上可逛到20點。距離飯店走路可達。</div>
+          <a class="map-btn" href="https://maps.app.goo.gl/tenjinbashi" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /day-1 -->
+
+  <!-- ─── DAY 2 ─── -->
+  <div class="day-content" id="day-2">
+    <div class="day-banner" data-emoji="⛩️">
+      <div class="day-num">Day 2 · June 10</div>
+      <div class="day-title">勝尾寺 × 箕面瀑布 × 梅田購物</div>
+      <div class="day-date">星期三</div>
+    </div>
+
+    <div class="alert-box">☔ <div>6月是梅雨季，務必帶傘！如遇大雨，勝尾寺可調整為梅田室內購物替代方案。</div></div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">08:30 出發</div>
+          <div class="tl-place">⛩️ 勝尾寺</div>
+          <div class="tl-place-jp">勝尾寺（かつおじ）</div>
+          <div class="tl-desc">以「勝ち達磨」（勝利達摩）聞名的古老寺廟，達摩遍布全寺超夢幻。交通：梅田→千里中央（Osaka Metro）→搭計程車或公車約15分。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 入場費 ¥400/人</span>
+            <span class="tag tag-time">⏱ 建議停留1-1.5hr</span>
+          </div>
+          <div class="transport-card">
+            <div class="transport-icon">🚕</div>
+            <div class="transport-info">
+              <div class="transport-name">千里中央→勝尾寺 計程車</div>
+              <div class="transport-detail">約¥1,500-2,000（兩人分攤很划算）</div>
+            </div>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/katsuoji-temple" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">11:00</div>
+          <div class="tl-place">🌊 箕面大瀑布</div>
+          <div class="tl-place-jp">箕面大滝（みのおおおたき）</div>
+          <div class="tl-desc">落差33m的壯觀瀑布，沿途綠意盎然。從勝尾寺可搭計程車至箕面大瀑布，或走箕面自然步道（約1.5km）。沿途有賣紅葉天婦羅小吃！</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 免費入場</span>
+            <span class="tag tag-food">🍁 紅葉天婦羅 ¥300</span>
+          </div>
+          <div class="transport-card">
+            <div class="transport-icon">🚕</div>
+            <div class="transport-info">
+              <div class="transport-name">勝尾寺→箕面大瀑布 計程車</div>
+              <div class="transport-detail">約¥1,000-1,500（步行約3km，雨天強烈建議搭車）</div>
+            </div>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/minoo-waterfall" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">13:00</div>
+          <div class="tl-place">🚃 箕面萱野站 → 千里中央 → 梅田</div>
+          <div class="tl-place-jp">箕面萱野駅（2024年新開通）</div>
+          <div class="tl-desc">2024年新開通！北大阪急行直達梅田，非常方便。箕面萱野→梅田約35分。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥430/人</span>
+            <span class="tag tag-time">⏱ 約35分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-card">
+          <div class="tl-time">14:30 午餐</div>
+          <div class="tl-place">🍱 梅田午餐</div>
+          <div class="tl-desc">推薦 Grand Front 大阪地下街，或阪急三番街美食街，選擇超多！</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 約¥1,000-1,500/人</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">15:30</div>
+          <div class="tl-place">👟 ABC-MART GRAND STAGE</div>
+          <div class="tl-place-jp">ABC-マートグランドステージ梅田（1,2F）+ 大創(B1,B2)</div>
+          <div class="tl-desc">大阪最大ABC-MART！運動鞋、休閒鞋款式超齊全。地下B1-B2還有大型大創（DAISO），¥100好物爆買！</div>
+          <div class="tl-tags">
+            <span class="tag tag-shop">👟 台灣沒有的款式</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/abcmart-grandstage" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">17:00</div>
+          <div class="tl-place">🎡 HEP FIVE</div>
+          <div class="tl-place-jp">ヘップファイブ</div>
+          <div class="tl-desc">
+            1F: niko and ... 日系雜貨服飾 / BEAMS<br>
+            4F: Disney Store 迪士尼 / 三麗鷗<br>
+            6F: 3COINS 日系百元雜貨<br>
+            屋頂還有超美的紅色摩天輪！
+          </div>
+          <div class="tl-tags">
+            <span class="tag tag-shop">🛍️ 角色商品</span>
+            <span class="tag tag-shop">🎡 摩天輪 ¥600</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/hep-five" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">19:00</div>
+          <div class="tl-place">🏪 ekimo 梅田地下街</div>
+          <div class="tl-place-jp">エキモ梅田</div>
+          <div class="tl-desc">B1: OS Drug藥妝 / UQ Mobile / MUJI無印良品。補貨藥妝的好時機！</div>
+          <div class="tl-tags">
+            <span class="tag tag-shop">💊 藥妝必買</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/ekimo-umeda" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /day-2 -->
+
+  <!-- ─── DAY 3 ─── -->
+  <div class="day-content" id="day-3">
+    <div class="day-banner" data-emoji="🎢">
+      <div class="day-num">Day 3 · June 11</div>
+      <div class="day-title">環球影城 × 夜燒鳥</div>
+      <div class="day-date">星期四</div>
+    </div>
+
+    <div class="usj-card">
+      <div class="usj-title">🎢 環球影城 USJ</div>
+      <div class="usj-sub">Universal Studios Japan · 9:00~19:30</div>
+      <div class="usj-tips">
+        <div class="usj-tip">⭐ <span>巫師魔法世界：霍格華茲城堡必排，建議開門衝</span></div>
+        <div class="usj-tip">⭐ <span>超級任天堂世界：限定體驗手環！App預約</span></div>
+        <div class="usj-tip">💡 <span>Express Pass 快速通關券建議提前購買</span></div>
+        <div class="usj-tip">💡 <span>官網App提前預約特定設施入場時段</span></div>
+        <div class="usj-tip">🍻 <span>進場後先下載 USJ 官方 App 查等候時間</span></div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">08:00 出發</div>
+          <div class="tl-place">🚇 南森町 → 天滿 → USJ</div>
+          <div class="tl-place-jp">JR夢咲線 ユニバーサルシティ駅</div>
+          <div class="tl-desc">南森町→大阪→ JR夢咲線→ユニバーサルシティ駅步行5分。提早出發避開人潮！</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥450/人</span>
+            <span class="tag tag-time">⏱ 約30分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">09:00 ~ 19:30</div>
+          <div class="tl-place">🎢 環球影城全天暢玩</div>
+          <div class="tl-place-jp">ユニバーサル・スタジオ・ジャパン</div>
+          <div class="tl-desc">
+            🧙 哈利波特魔法世界<br>
+            🍄 超級任天堂世界<br>
+            🦈 侏羅紀公園<br>
+            🎭 好萊塢區
+          </div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 票價 ¥9,400起/人</span>
+            <span class="tag tag-tip">💡 園內餐飲約¥1,500-2,500</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/usj-osaka" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">19:30</div>
+          <div class="tl-place">🚃 JR夢咲線 → 天滿</div>
+          <div class="tl-place-jp">JR天満駅</div>
+          <div class="tl-desc">下車後步行找晚餐，天滿是在地居酒屋聚集地，非常道地！</div>
+          <div class="tl-tags">
+            <span class="tag tag-time">⏱ 約20分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-card">
+          <div class="tl-time">20:00 晚餐</div>
+          <div class="tl-place">🍢 燒鳥食堂</div>
+          <div class="tl-place-jp">天満 焼き鳥食堂</div>
+          <div class="tl-desc">天滿商店街附近有超多道地燒鳥居酒屋！¥100/串起，邊烤邊喝最暢快。大阪人的日常。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 約¥1,500-2,500/人含飲料</span>
+            <span class="tag tag-food">🍢 大阪道地風味</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/tenmabashi-yakitori" target="_blank">📍 天滿商店街</a>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /day-3 -->
+
+  <!-- ─── DAY 4 ─── -->
+  <div class="day-content" id="day-4">
+    <div class="day-banner" data-emoji="🦌">
+      <div class="day-num">Day 4 · June 12</div>
+      <div class="day-title">奈良一日遊 × 難波心齋橋</div>
+      <div class="day-date">星期五</div>
+    </div>
+
+    <div class="alert-box">🕖 <div>早出發！奈良下午人多，建議7:00就從飯店出發。</div></div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">07:00 出發</div>
+          <div class="tl-place">🚇 南森町 → 日本橋（近鐵奈良線）</div>
+          <div class="tl-place-jp">南森町駅 → 日本橋駅（堺筋線6分）</div>
+          <div class="tl-desc">南森町搭大阪地鐵堺筋線（茶色線）6分到日本橋，換乘近鐵奈良線。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥230/人（地鐵段）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">07:22 / 07:32</div>
+          <div class="tl-place">🚃 近鐵奈良線 快速急行</div>
+          <div class="tl-place-jp">近鉄奈良線 快速急行 → 近鉄奈良駅</div>
+          <div class="tl-desc">日本橋→近鐵奈良，約36分鐘直達！不需轉乘。票價比JR便宜且快。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥760/人</span>
+            <span class="tag tag-time">⏱ 約36分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">08:30</div>
+          <div class="tl-place">🦌 奈良公園</div>
+          <div class="tl-place-jp">奈良公園（ならこうえん）</div>
+          <div class="tl-desc">超過1,200頭自由放養的小鹿！買鹿仙貝（¥200）餵鹿，早晨人少最棒。小心包包被搶😂 鹿會鞠躬討食！</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 免費入場</span>
+            <span class="tag tag-food">🦌 鹿仙貝 ¥200</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/nara-park" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">09:30</div>
+          <div class="tl-place">🏛️ 東大寺</div>
+          <div class="tl-place-jp">東大寺（とうだいじ）</div>
+          <div class="tl-desc">世界最大木造建築，供奉15m高的大佛！南大門的仁王像超震撼。建議9:30前到避開旅行團。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 大仏殿 ¥800/人</span>
+            <span class="tag tag-time">⏱ 建議1-1.5hr</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/todaiji-nara" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-card">
+          <div class="tl-time">11:30</div>
+          <div class="tl-place">🍡 天極堂 葛粉甜點</div>
+          <div class="tl-place-jp">天極堂 奈良本店</div>
+          <div class="tl-desc">奈良著名的葛粉料理！必吃葛切り（葛粉涼麵）和葛もち（葛粉麻糬），Q彈滑嫩超消暑。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥800-1,200/人</span>
+            <span class="tag tag-food">🍡 奈良名物</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/tenkokudo-nara" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">13:00</div>
+          <div class="tl-place">🏪 奈良大創逛逛</div>
+          <div class="tl-place-jp">ダイソー 奈良</div>
+          <div class="tl-desc">近鐵奈良站附近的大創，補齊旅途用品，買個奈良鹿周邊！</div>
+          <a class="map-btn" href="https://maps.app.goo.gl/daiso-nara" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">14:00</div>
+          <div class="tl-place">🚃 近鐵 → 難波</div>
+          <div class="tl-place-jp">近鉄奈良 → 大阪難波</div>
+          <div class="tl-desc">近鐵奈良直達難波，約40分鐘。難波站下車後即到難波City。</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 ¥760/人</span>
+            <span class="tag tag-time">⏱ 約40分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">15:00</div>
+          <div class="tl-place">🏬 難波City 本館</div>
+          <div class="tl-place-jp">なんばCITY本館</div>
+          <div class="tl-desc">
+            B2: 旭屋書店（伊口醬一定要去）/ UQ / GU / ABC-MART / 3COINS / <b>退稅服務台</b><br>
+            B1: BEAMS / KEYUKA 家居<br>
+            1F: Bleu Bleuet<br>
+            2F: Workman Girl 機能女裝
+          </div>
+          <div class="tl-tags">
+            <span class="tag tag-tip">💡 退稅！消費滿¥5,500退稅</span>
+            <span class="tag tag-shop">📚 旭屋書店</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/namba-city" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">17:30</div>
+          <div class="tl-place">💄 心齋橋筋商店街</div>
+          <div class="tl-place-jp">心斎橋筋商店街</div>
+          <div class="tl-desc">大阪最熱鬧的購物街！藥妝店、服飾、美食全在這。松本清、KOSE、SHISEIDO藥妝掃貨！</div>
+          <div class="tl-tags">
+            <span class="tag tag-shop">💊 藥妝大採購</span>
+            <span class="tag tag-time">⏱ 至少逛2小時</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/shinsaibashi" target="_blank">📍 開啟地圖</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot food"></div>
+        <div class="tl-card">
+          <div class="tl-time">19:30 晚餐</div>
+          <div class="tl-place">🦑 道頓堀晚餐</div>
+          <div class="tl-place-jp">道頓堀</div>
+          <div class="tl-desc">就在附近！章魚燒、大阪燒、黑門市場旁的海鮮。必拍格力高跑跑人看板！</div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 約¥1,500-2,500/人</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/dotonbori" target="_blank">📍 道頓堀</a>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /day-4 -->
+
+  <!-- ─── DAY 5 ─── -->
+  <div class="day-content" id="day-5">
+    <div class="day-banner" data-emoji="✈️">
+      <div class="day-num">Day 5 · June 13</div>
+      <div class="day-title">最後採購 × 返程回家</div>
+      <div class="day-date">星期六</div>
+    </div>
+
+    <div class="alert-box">⚠️ <div>KIX 13:30起飛！建議最晚 10:30 出飯店前往機場，留2.5hr辦理手續。</div></div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">07:00</div>
+          <div class="tl-place">🌅 早起最後巡邏</div>
+          <div class="tl-desc">附近便利商店早餐（7-11 / Family Mart），最後補買未買到的東西。東橫INN早餐免費（確認入住條件）。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot hotel"></div>
+        <div class="tl-card">
+          <div class="tl-time">08:00 ~ 10:00</div>
+          <div class="tl-place">🧳 整理行李 Check-out</div>
+          <div class="tl-desc">Check-out 前記得確認行李重量不超過 20KG/人！超重可在機場托運超額行李（約¥2,000起/kg）。</div>
+          <div class="tl-tags">
+            <span class="tag tag-tip">💡 退稅單記得帶！機場辦理退稅</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">10:30 出發機場</div>
+          <div class="tl-place">🚄 南森町 → 天王寺 → KIX</div>
+          <div class="tl-place-jp">なんばHARUKA / 天王寺HARUKA</div>
+          <div class="tl-desc">
+            路線：南森町→天王寺（地鐵谷町線）→ 天王寺站搭 HARUKA 特急 → KIX<br>
+            或：直接搭計程車到難波搭南海電鐵較省事（行李多的話建議計程車到難波站）
+          </div>
+          <div class="tl-tags">
+            <span class="tag tag-cost">💴 HARUKA ¥1,920/人</span>
+            <span class="tag tag-time">⏱ 含等車約65分</span>
+          </div>
+          <div class="transport-card">
+            <div class="transport-icon">🚕</div>
+            <div class="transport-info">
+              <div class="transport-name">計程車選項（行李多推薦）</div>
+              <div class="transport-detail">飯店→難波站約¥1,000，再搭南海電鐵到KIX ¥930/人</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-time">12:00 抵達機場</div>
+          <div class="tl-place">✈️ 關西機場 辦理登機</div>
+          <div class="tl-place-jp">関西国際空港 第1ターミナル</div>
+          <div class="tl-desc">SL397 出境在第一航廈。先辦 Check-in → 超重行李托運 → 出境海關 → 免稅店最後採購！</div>
+          <div class="tl-tags">
+            <span class="tag tag-tip">💡 機場免稅店也有松本清！</span>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/kansai-airport" target="_blank">📍 關西機場</a>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot transport"></div>
+        <div class="tl-card">
+          <div class="tl-time">13:30 ✈️ 起飛回家</div>
+          <div class="tl-place">SL397 KIX → TPE 桃園</div>
+          <div class="tl-place-jp">泰國獅子航空 Lion Air</div>
+          <div class="tl-desc">15:20抵台北桃園機場。下機後別忘了關掉日本 eSIM 或拔卡！</div>
+          <div class="tl-tags">
+            <span class="tag tag-time">⏱ 飛行約2hr</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /day-5 -->
+
+</div><!-- /section-itinerary -->
+
+<!-- ═══════════════════════════════════════ -->
+<!--  SECTION: TRANSPORT                   -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="section-transport">
+
+  <div class="flight-card">
+    <div style="font-size:11px;opacity:0.6;letter-spacing:2px;">去程 OUTBOUND</div>
+    <div class="flight-route">
+      <div class="flight-port">
+        <div class="code">TPE</div>
+        <div class="city">台北桃園</div>
+        <div class="time">08:55</div>
+      </div>
+      <div class="flight-line"></div>
+      <div class="flight-port">
+        <div class="code">KIX</div>
+        <div class="city">大阪關西</div>
+        <div class="time">12:30</div>
+      </div>
+    </div>
+    <div class="flight-info-row">
+      <span class="flight-badge">SL 396</span>
+      <span class="flight-badge">泰國獅子航空</span>
+      <span class="flight-badge">行李 20KG</span>
+      <span class="flight-badge">週二 6/9</span>
+    </div>
+  </div>
+
+  <div class="flight-card">
+    <div style="font-size:11px;opacity:0.6;letter-spacing:2px;">回程 RETURN</div>
+    <div class="flight-route">
+      <div class="flight-port">
+        <div class="code">KIX</div>
+        <div class="city">大阪關西</div>
+        <div class="time">13:30</div>
+      </div>
+      <div class="flight-line"></div>
+      <div class="flight-port">
+        <div class="code">TPE</div>
+        <div class="city">台北桃園</div>
+        <div class="time">15:20</div>
+      </div>
+    </div>
+    <div class="flight-info-row">
+      <span class="flight-badge">SL 397</span>
+      <span class="flight-badge">泰國獅子航空</span>
+      <span class="flight-badge">行李 20KG</span>
+      <span class="flight-badge">週六 6/13</span>
+    </div>
+  </div>
+
+  <div class="section-label">🚆 關西機場交通</div>
+  <div class="info-card">
+    <div class="info-card-header">
+      <div class="info-card-icon">🚄</div>
+      <div class="info-card-title">HARUKA 特急（推薦）</div>
+    </div>
+    <div style="font-size:13px;line-height:1.8;">
+      <b>路線：</b>KIX → 天王寺（34分）→ 大阪（51分）→ 京都（75分）<br>
+      <b>去程：</b>13:14 / 13:44（按抵達時間選）<br>
+      <b>費用：</b>¥1,920/人（ICOCA+HARUKA套票最優惠 ¥3,640含儲值）<br>
+      <b>購票：</b>KIX 1F JR售票處或自動售票機<br>
+      <b>備注：</b>若來不及買特急券，可先刷Suica進站，天王寺補票
+    </div>
+    <a class="map-btn" href="https://maps.app.goo.gl/haruka-train" target="_blank">📍 KIX JR售票處</a>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header">
+      <div class="info-card-icon">🚃</div>
+      <div class="info-card-title">南海電鐵（另一選擇）</div>
+    </div>
+    <div style="font-size:13px;line-height:1.8;">
+      <b>路線：</b>KIX → 難波（38-43分）<br>
+      <b>費用：</b>¥930/人（特急ラピート ¥1,450）<br>
+      <b>適合：</b>住宿在難波、心齋橋區域
+    </div>
+  </div>
+
+  <div class="section-label">🚇 大阪市內交通</div>
+  <div class="info-card">
+    <div class="info-card-header">
+      <div class="info-card-icon">💳</div>
+      <div class="info-card-title">Suica 西瓜卡（已儲值✓）</div>
+    </div>
+    <div style="font-size:13px;line-height:1.8;">
+      ✅ 已有Suica，大阪地鐵、JR、近鐵、巴士都可使用<br>
+      💡 不夠餘額可在任何車站加值機加值<br>
+      💡 也可在便利商店加值
+    </div>
+    <div class="note-card">💡 建議每人Suica至少保持¥5,000餘額，整個行程交通費約¥8,000-10,000/人</div>
+  </div>
+
+  <div class="section-label">🚕 計程車指南</div>
+  <div class="info-card">
+    <div class="info-card-header">
+      <div class="info-card-icon">🚕</div>
+      <div class="info-card-title">叫計程車方法</div>
+    </div>
+    <div style="font-size:13px;line-height:1.8;">
+      <b>App 叫車：</b>GO タクシー（推薦，日文App）<br>
+      <b>DiDi：</b>也在大阪服務，中文介面<br>
+      <b>路邊攔車：</b>舉手即可，有空車顯示綠色燈<br>
+      <b>費用：</b>起跳約¥680，市內短程¥800-2,000<br>
+      <b>勝尾寺→箕面：</b>約¥1,500-2,000（兩人分攤很划算！）
+    </div>
+  </div>
+
+  <div class="section-label">🌐 網路</div>
+  <div class="info-card">
+    <div class="info-card-header">
+      <div class="info-card-icon">📱</div>
+      <div class="info-card-title">eSIM 推薦（需出發前購買）</div>
+    </div>
+    <div style="font-size:13px;line-height:1.8;">
+      <b>推薦：</b>Klook / KKday 日本eSIM<br>
+      <b>方案：</b>5天無限流量約 NT$350-500/人<br>
+      <b>啟用：</b>下飛機後連KIX WiFi掃QR碼啟用<br>
+      <b>注意：</b>iPhone 需確認支援eSIM（iPhone XS後支援）<br>
+      <b>備用：</b>東橫INN有提供WiFi（但需確認速度）
+    </div>
+  </div>
+
+  <div class="section-label">📍 常用路線快速導航</div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+    <a class="map-btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,#E91E63,#C2185B);" href="https://www.google.com/maps/dir/Kansai+International+Airport/Toyoko+Inn+Osaka+Umeda+Higashi" target="_blank">✈️ KIX → 東橫INN</a>
+    <a class="map-btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,#7AAD7A,#2E7D32);" href="https://www.google.com/maps/dir/Minamimorimachi+Station/Katsuoji+Temple" target="_blank">⛩️ 南森町 → 勝尾寺</a>
+    <a class="map-btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,#005BAC,#003087);" href="https://www.google.com/maps/dir/Minamimorimachi+Station/Universal+Studios+Japan" target="_blank">🎢 南森町 → USJ</a>
+    <a class="map-btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,#C8A96E,#8D6E00);" href="https://www.google.com/maps/dir/Nippombashi+Station+Osaka/Kintetsu+Nara+Station" target="_blank">🦌 日本橋 → 近鐵奈良</a>
+    <a class="map-btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,#FF5722,#BF360C);" href="https://www.google.com/maps/dir/Minamimorimachi+Station/Kansai+International+Airport" target="_blank">🏠 南森町 → KIX 回機場</a>
+  </div>
+
+</div><!-- /section-transport -->
+
+<!-- ═══════════════════════════════════════ -->
+<!--  SECTION: HOTEL                       -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="section-hotel">
+
+  <div class="hotel-card">
+    <div class="hotel-name">🏨 東橫INN 大阪梅田東</div>
+    <div class="hotel-jp">東横INN大阪梅田東</div>
+    <div class="hotel-detail">
+      📍 大阪市北區南森町2-3-25<br>
+      📅 入住：6/9（二）～ 6/13（六）4晚<br>
+      🛏️ 雙人房<br>
+      🕐 Check-in：16:00（可提前寄放行李）<br>
+      🕐 Check-out：10:00<br>
+      📞 06-6358-1045<br>
+      🌐 最近地鐵：南森町站 步行5分<br>
+      🍳 早餐：免費（需確認包含方案）
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="map-btn" href="https://maps.app.goo.gl/toyoko-inn-umeda-east" target="_blank">📍 開啟地圖</a>
+      <a class="map-btn" style="background:linear-gradient(135deg,#0055A5,#003A7A);" href="tel:+81663581045">📞 電話飯店</a>
+    </div>
+  </div>
+
+  <div class="section-label">📍 附近便利資訊</div>
+  <div class="info-card">
+    <div class="info-card-header">
+      <div class="info-card-icon">🏪</div>
+      <div class="info-card-title">飯店周邊</div>
+    </div>
+    <div style="font-size:13px;line-height:2;">
+      🏪 7-11 / FamilyMart：徒步2分<br>
+      🚇 南森町站：步行5分（堺筋線・谷町線）<br>
+      🌉 天神橋筋商店街：步行3分<br>
+      🏬 梅田（大阪站）：地鐵8分 / 步行20分<br>
+      🍜 附近便宜食堂：天神橋筋商店街內多
+    </div>
+  </div>
+
+  <div class="section-label">⚠️ 入住注意事項</div>
+  <div class="green-box">
+    ✅ 東橫INN 全館免費WiFi<br>
+    ✅ 大廳有電腦可列印文件<br>
+    ✅ 自動販賣機24小時<br>
+    ✅ 洗衣機（自費，約¥200-300/次）<br>
+    ✅ 可寄放行李（Check-in前/Check-out後）
+  </div>
+
+  <div class="section-label">🗺️ 位置地圖</div>
+  <a class="map-btn" style="width:100%;justify-content:center;font-size:13px;padding:12px;" href="https://www.google.com/maps/search/東横INN大阪梅田東" target="_blank">📍 在Google Map查看東橫INN位置</a>
+
+</div><!-- /section-hotel -->
+
+<!-- ═══════════════════════════════════════ -->
+<!--  SECTION: BUDGET                      -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="section-budget">
+
+  <div class="budget-total">
+    <div class="budget-total-label">兩人總預算估算</div>
+    <div class="budget-total-amount">¥120,000</div>
+    <div class="budget-total-note">約 NT$26,400（匯率1:0.22）</div>
+  </div>
+
+  <div class="section-label">✈️ 固定費用（已確認）</div>
+  <div class="info-card">
+    <div class="budget-row">
+      <div class="budget-row-left">
+        <div class="budget-row-icon">✈️</div>
+        <div>
+          <div class="budget-row-name">來回機票</div>
+          <div class="budget-row-sub">SL396/397 兩人</div>
+        </div>
+      </div>
+      <div class="budget-row-amount">已購</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-row-left">
+        <div class="budget-row-icon">🏨</div>
+        <div>
+          <div class="budget-row-name">東橫INN 4晚</div>
+          <div class="budget-row-sub">2人雙人房</div>
+        </div>
+      </div>
+      <div class="budget-row-amount">已訂</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-row-left">
+        <div class="budget-row-icon">💳</div>
+        <div>
+          <div class="budget-row-name">Suica 儲值</div>
+          <div class="budget-row-sub">已儲值</div>
+        </div>
+      </div>
+      <div class="budget-row-amount">✅已有</div>
+    </div>
+  </div>
+
+  <div class="section-label">🎫 需購買</div>
+  <div class="info-card">
+    <div class="budget-row">
+      <div class="budget-row-left">
+        <div class="budget-row-icon">🚄</div>
+        <div>
+          <div class="budget-row-name">HARUKA 特急（去回）</div>
+          <div class="budget-row-sub">KIX↔梅田 × 2人</div>
+        </div>
+      </div>
+      <div class="budget-row-amount">¥7,680</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-row-left">
+        <div class="budget-row-icon">🎢</div>
+        <div>
+          <div class="budget-row-name">USJ 門票</div>
+          <div class="budget-row-sub">1日券 × 2人</div>
+        </div>
+      </div>
+      <div class="budget-row-amount">¥18,800</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-row-left">
+        <div class="budget-row-icon">📱</div>
+        <div>
+          <div class="budget-row-name">eSIM（2人）</div>
+          <div class="budget-row-sub">5天日本無限流量</div>
+        </div>
+      </div>
+      <div class="budget-row-amount">NT$700~1,000</div>
+    </div>
+  </div>
+
+  <div class="section-label">📅 每日預估花費（每人）</div>
+
+  <div class="info-card">
+    <div class="budget-row">
+      <div class="budget-row-left"><div class="budget-row-icon">1️⃣</div><div><div class="budget-row-name">Day1 到達+梅田</div><div class="budget-row-sub">交通+餐飲+購物</div></div></div>
+      <div class="budget-row-amount">¥5,000</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-row-left"><div class="budget-row-icon">2️⃣</div><div><div class="budget-row-name">Day2 勝尾寺+梅田</div><div class="budget-row-sub">交通+入場費+購物</div></div></div>
+      <div class="budget-row-amount">¥6,000</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-row-left"><div class="budget-row-icon">3️⃣</div><div><div class="budget-row-name">Day3 USJ全天</div><div class="budget-row-sub">門票+園內餐飲+周邊</div></div></div>
+      <div class="budget-row-amount">¥15,000</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-row-left"><div class="budget-row-icon">4️⃣</div><div><div class="budget-row-name">Day4 奈良+難波</div><div class="budget-row-sub">交通+入場費+購物</div></div></div>
+      <div class="budget-row-amount">¥8,000</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-row-left"><div class="budget-row-icon">5️⃣</div><div><div class="budget-row-name">Day5 回程</div><div class="budget-row-sub">交通+機場購物</div></div></div>
+      <div class="budget-row-amount">¥3,000</div>
+    </div>
+  </div>
+
+  <div class="section-label">💡 省錢小技巧</div>
+  <div class="green-box">
+    💴 Suica 搭大眾運輸比買紙票便宜5-10%<br>
+    🛒 退稅：消費滿¥5,500可退消費稅（約10%）<br>
+    🍱 便利商店早餐省下¥500-800/人/天<br>
+    🚇 大阪1日票（¥820）如果搭超過4次划算<br>
+    📱 比價App：HIS、じゃらん買USJ票可能更便宜
+  </div>
+
+  <div class="section-label">💱 匯率參考</div>
+  <div class="info-grid">
+    <div class="info-tile">
+      <div class="info-tile-icon">💴</div>
+      <div class="info-tile-title">¥1,000</div>
+      <div class="info-tile-value">≈ NT$220</div>
+      <div class="info-tile-note">參考匯率</div>
+    </div>
+    <div class="info-tile">
+      <div class="info-tile-icon">💵</div>
+      <div class="info-tile-title">NT$1,000</div>
+      <div class="info-tile-value">≈ ¥4,500</div>
+      <div class="info-tile-note">換日幣參考</div>
+    </div>
+    <div class="info-tile">
+      <div class="info-tile-icon">🏦</div>
+      <div class="info-tile-title">換匯地點</div>
+      <div class="info-tile-value">機場七銀行</div>
+      <div class="info-tile-note">匯率最優</div>
+    </div>
+    <div class="info-tile">
+      <div class="info-tile-icon">🏧</div>
+      <div class="info-tile-title">ATM 提款</div>
+      <div class="info-tile-value">7-11/郵局</div>
+      <div class="info-tile-note">VISA/Master可用</div>
+    </div>
+  </div>
+
+</div><!-- /section-budget -->
+
+<!-- ═══════════════════════════════════════ -->
+<!--  SECTION: PACKING                     -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="section-packing">
+
+  <div class="alert-box">🧳 <div>行李限制 20KG/人（泰獅航班）。6月大阪約25-30°C，梅雨季必帶雨具！</div></div>
+
+  <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">👆 點擊打勾，追蹤打包進度</div>
+
+  <div class="pack-category">
+    <div class="pack-category-title">📄 重要文件</div>
+    <div class="pack-items">
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>護照（有效期6個月以上）</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>電子機票截圖</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>東橫INN訂房確認</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>旅遊保險單據</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>緊急聯絡人資料</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>信用卡（2張備用）</div>
+    </div>
+  </div>
+
+  <div class="pack-category">
+    <div class="pack-category-title">💳 金錢 & 3C</div>
+    <div class="pack-items">
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>日幣現金 ¥40,000+</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>Suica 西瓜卡 ✅</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>eSIM（出發前購買）</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>手機充電線</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>行動電源（飛機限100Wh）</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>相機/GoPro</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>耳機</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>轉接頭（日本110V A型）</div>
+    </div>
+  </div>
+
+  <div class="pack-category">
+    <div class="pack-category-title">👗 衣物（6月大阪25-30°C）</div>
+    <div class="pack-items">
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>短袖T恤 × 4</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>薄外套/防曬長袖 × 2</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>下半身 × 3</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>內衣褲 × 5</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>走路舒服的鞋子</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>拖鞋（飯店用）</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>USJ用運動鞋</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>折疊雨傘（梅雨必備！）</div>
+    </div>
+  </div>
+
+  <div class="pack-category">
+    <div class="pack-category-title">💄 盥洗 & 保養</div>
+    <div class="pack-items">
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>牙刷牙膏</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>洗面乳</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>防曬乳 SPF50+</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>保濕乳液</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>化妝包</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>衛生用品</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>小包裝洗髮精</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>棉花棒 / 卸妝棉</div>
+    </div>
+  </div>
+
+  <div class="pack-category">
+    <div class="pack-category-title">💊 醫藥 & 其他</div>
+    <div class="pack-items">
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>暈車藥</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>腸胃藥</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>感冒藥 / 退燒藥</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>OK繃 / 防磨貼</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>購物袋（戰利品用）</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>頸枕（機上用）</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>眼罩 / 耳塞</div>
+      <div class="pack-item" onclick="togglePack(this)"><span class="pack-check">☐</span>環保袋 / 夾鏈袋</div>
+    </div>
+  </div>
+
+  <div class="section-label">📱 必裝 App</div>
+  <div class="info-card">
+    <div style="font-size:13px;line-height:2.2;">
+      🗺️ <b>Google Map</b> — 導航必備（先下載離線地圖）<br>
+      🚇 <b>乗換案内</b> — 日本電車路線查詢<br>
+      🎢 <b>USJ官方App</b> — 園區等候時間<br>
+      🚕 <b>GO タクシー / DiDi</b> — 叫計程車<br>
+      📸 <b>Google翻譯</b> — 相機即時翻譯<br>
+      💰 <b>XE Currency</b> — 匯率換算<br>
+      🌧️ <b>日本氣象廳 App</b> — 梅雨預報最準
+    </div>
+  </div>
+
+  <div class="section-label">🈶 購票日文翻譯</div>
+  <div class="translate-section">
+    <div class="jp-phrase">
+      <div class="jp-cn">請問有空位嗎？</div>
+      <div class="jp-text">席はありますか？</div>
+      <div class="jp-read">Seki wa arimasu ka?</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">兩張票，謝謝</div>
+      <div class="jp-text">2枚お願いします</div>
+      <div class="jp-read">Nimai onegaishimasu</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">可以刷卡嗎？</div>
+      <div class="jp-text">カードは使えますか？</div>
+      <div class="jp-read">Kādo wa tsukaemasu ka?</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">多少錢？</div>
+      <div class="jp-text">いくらですか？</div>
+      <div class="jp-read">Ikura desu ka?</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">可以退稅嗎？</div>
+      <div class="jp-text">免税はできますか？</div>
+      <div class="jp-read">Menzei wa dekimasu ka?</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">這是什麼？</div>
+      <div class="jp-text">これは何ですか？</div>
+      <div class="jp-read">Kore wa nan desu ka?</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">請給我菜單</div>
+      <div class="jp-text">メニューをください</div>
+      <div class="jp-read">Menyu o kudasai</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">（過敏）不能吃…</div>
+      <div class="jp-text">〜は食べられません</div>
+      <div class="jp-read">〜 wa taberaremasen</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">廁所在哪裡？</div>
+      <div class="jp-text">トイレはどこですか？</div>
+      <div class="jp-read">Toire wa doko desu ka?</div>
+    </div>
+    <div class="jp-phrase">
+      <div class="jp-cn">幫我拍照可以嗎？</div>
+      <div class="jp-text">写真を撮ってもらえますか？</div>
+      <div class="jp-read">Shashin o totte moraemasu ka?</div>
+    </div>
+  </div>
+
+</div><!-- /section-packing -->
+
+<script>
+function showSection(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showDay(num, btn) {
+  document.querySelectorAll('.day-content').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('day-' + num).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function togglePack(el) {
+  el.classList.toggle('checked');
+  const check = el.querySelector('.pack-check');
+  check.textContent = el.classList.contains('checked') ? '✓' : '☐';
+}
+
+window.addEventListener('scroll', function() {
+  const btn = document.getElementById('scrollTopBtn');
+  if (window.scrollY > 300) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+</script>
+
+</body>
+</html>
